@@ -1,0 +1,10 @@
+/var/log/hysteria-ipalloc.log {
+    daily
+    rotate 7
+    size 1M
+    missingok
+    notifempty
+    compress
+    copytruncate
+    create 0640 hy2-ipalloc hy2-ipalloc
+}

@@ -1,0 +1,40 @@
+#!/sbin/openrc-run
+
+description="Hysteria source IP allocator"
+supervisor="supervise-daemon"
+command="/usr/bin/python3"
+command_args="/usr/local/lib/hy2-ipalloc/server.py"
+command_user="hy2-ipalloc:hy2-ipalloc"
+directory="/var/lib/hysteria-ipalloc"
+umask="0077"
+respawn_delay=2
+respawn_max=0
+respawn_period=0
+output_log="/var/log/hysteria-ipalloc.log"
+error_log="/var/log/hysteria-ipalloc.log"
+export PYTHONDONTWRITEBYTECODE=1
+
+depend() {
+    need net hysteria-ip-pool
+    before hysteria
+}
+
+start_pre() {
+    checkpath --directory --mode 0750 --owner hy2-ipalloc:hy2-ipalloc /var/lib/hysteria-ipalloc
+    checkpath --file --mode 0640 --owner hy2-ipalloc:hy2-ipalloc /var/log/hysteria-ipalloc.log
+}
+
+start_post() {
+    # NOTE: 与生成的认证 URL 共用配置端口，只输出端口，不暴露回调令牌。
+    health_port=$(/usr/bin/python3 -c 'import sys; sys.path.insert(0, "/usr/local/lib/hy2-ipalloc"); from config import load_config; print(load_config().port)') || return 1
+    attempts=0
+    while [ "$attempts" -lt 40 ]; do
+        if curl --fail --silent --max-time 1 "http://127.0.0.1:${health_port}/health" >/dev/null 2>&1; then
+            return 0
+        fi
+        attempts=$((attempts + 1))
+        sleep 0.25
+    done
+    eerror "Hysteria IP allocator did not become ready"
+    return 1
+}

@@ -1,0 +1,6 @@
+listen: :443
+
+# NOTE: 使用自己的证书路径；也可替换为已有的 acme 配置。
+tls:
+  cert: /etc/hysteria/server.crt
+  key: /etc/hysteria/server.key

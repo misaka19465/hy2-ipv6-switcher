@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "network": "2001:db8:1::/64",
+  "first_address": "2001:db8:1::1000",
+  "capacity": 1024,
+  "password": "",
+  "token": "",
+  "state_dir": "/var/lib/hysteria-ipalloc",
+  "interface": "eth0",
+  "port": 18080
+}

@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hy2-ipv6-switcher\n"
+"PO-Revision-Date: 2026-12-11 00:00+0000\n"
+"Last-Translator: Project maintainers\n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "The base HY2 configuration must be a YAML mapping."
+msgstr "HY2 基础配置必须是 YAML 映射。"
+
+msgid "Generate HY2 IPv6 outbounds and ACL rules."
+msgstr "生成 HY2 IPv6 出口配置及 ACL 规则。"
+
+msgid "Allocator version 1 JSON configuration."
+msgstr "分配器版本 1 JSON 配置文件。"
+
+msgid "Base HY2 YAML configuration without ACL or outbounds."
+msgstr "不含 ACL 或出口规则的 HY2 基础 YAML 配置。"
+
+msgid "New directory for generated files."
+msgstr "保存生成文件的新目录。"
+
+msgid "Invalid configuration; check JSON fields, pool bounds, and base YAML routing."
+msgstr "配置无效；请检查 JSON 字段、地址池范围及基础 YAML 路由配置。"
+
+msgid "The output directory already exists; choose a new directory."
+msgstr "输出目录已存在；请选择新目录。"
+
+msgid "Generated config.yaml and ipalloc-rules.yaml in {path}."
+msgstr "已在 {path} 中生成 config.yaml 和 ipalloc-rules.yaml。"
+
+msgid "Install runtime files for Alpine Linux and OpenRC."
+msgstr "安装适用于 Alpine Linux 和 OpenRC 的运行文件。"
+
+msgid "Stage files in an empty directory without changing the host."
+msgstr "将运行文件暂存到空目录，不更改宿主系统。"
+
+msgid "The staging directory must be empty."
+msgstr "暂存目录必须为空。"
+
+msgid "Installation requires root; use --destdir for a local preview."
+msgstr "安装需要 root 权限；本地检查请使用 --destdir。"
+
+msgid "System installation supports Alpine Linux with OpenRC."
+msgstr "系统安装支持使用 OpenRC 的 Alpine Linux。"
+
+msgid "Missing command: {command}. Install the documented system dependencies."
+msgstr "缺少命令：{command}。请按文档安装系统依赖。"
+
+msgid "Runtime files installed. Continue with docs/deployment.md to configure and start services."
+msgstr "运行文件已安装。请按 docs/deployment.md 配置并启动服务。"

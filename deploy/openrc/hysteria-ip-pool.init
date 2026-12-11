@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+
+description="Hysteria IPv6 source address pool"
+
+depend() {
+    need net
+    before hysteria-ipalloc hysteria
+}
+
+start() {
+    ebegin "Preparing Hysteria IPv6 address pool"
+    /usr/bin/python3 /usr/local/lib/hy2-ipalloc/pool.py up
+    eend $?
+}
+
+stop() {
+    ebegin "Removing Hysteria IPv6 address pool"
+    /usr/bin/python3 /usr/local/lib/hy2-ipalloc/pool.py down
+    eend $?
+}

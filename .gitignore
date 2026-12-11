@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+# NOTE: 运行配置、来源映射和部署记录包含本机秘密或用户数据。
+/local/
+/generated/
+/config.json
+/config.yaml
+/ipalloc-rules.yaml
+*.sqlite3*
+*.db
+*.log
+*.local.*
+*.pem
+*.key
+.env
+.env.*
+
+# NOTE: 示例使用保留地址和空秘密，可以提交到版本库。
+!examples/**
